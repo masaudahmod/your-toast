@@ -1,0 +1,20 @@
+{
+  "name": "your-toast",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Modern toast notification library for React (coming soon)",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "sideEffects": false,
+  "keywords": [
+    "react",
+    "toast",
+    "notification",
+    "ui",
+    "toast-library"
+  ],
+  "author": "Masaud Ahmod",
+  "license": "MIT"
+}
