@@ -2,16 +2,24 @@
 
 Modern toast notification library for React apps.
 
-✨ Clean API
-🎨 Glass UI (coming soon)
+✨ Clean & intuitive API
+🍏 Glass-style UI
 ⚡ Lightweight & fast
+🔄 Promise support
+🎯 Fully controllable
 
 ---
 
-## 🚧 Status
+## 🚀 Features
 
-This package is currently under development.
-First stable version will be released soon.
+* 🔥 Minimal & powerful API (`toast()`)
+* ⚡ Promise-based toast (`toast.promise`)
+* 🎨 Multiple variants (default, success, error, loading, action)
+* 📦 Stack management (auto limit)
+* 🔁 Update & dismiss control
+* ⏱ Auto dismiss with duration
+* 🍏 Glass UI (modern design)
+* 🌙 Dark mode ready
 
 ---
 
@@ -26,6 +34,8 @@ npm install your-toast
 ## 🚀 Basic Usage
 
 ```jsx
+"use client";
+
 import { YourToastProvider, toast } from "your-toast";
 
 export default function App() {
@@ -41,48 +51,87 @@ export default function App() {
 
 ---
 
-## 🎯 Planned Features
-
-* 🍏 Apple-style glass UI toast
-* ⚡ Promise-based toast system
-* 📦 Stack management
-* 🎨 Multiple variants (minimal, glass, gradient)
-* 🔁 Update & dismiss controls
-* 🌙 Dark mode support
-
----
-
-## 🧩 Example API (Upcoming)
+## 🎯 Variants
 
 ```js
+toast("Default message");
+
 toast.success("Saved successfully");
 
 toast.error("Something went wrong");
 
+toast.loading("Loading...");
+```
+
+---
+
+## ⚡ Promise Toast
+
+```js
 toast.promise(fetchData(), {
   loading: "Loading...",
   success: "Data loaded!",
   error: "Something went wrong",
 });
-
-// manual update & dismiss
-const id = toast("Uploading...")
-
-setTimeout(() => {
-  toast.update(id, {
-    title: "Uploaded!",
-    type: "success"
-  })
-}, 2000)
 ```
+
+---
+
+## 🔁 Update & Dismiss
+
+```js
+const id = toast("Uploading...");
+
+// update
+toast.update(id, {
+  title: "Uploaded!",
+  type: "success",
+});
+
+// dismiss
+toast.dismiss(id);
+```
+
+---
+
+## 🧩 Advanced Example
+
+```js
+toast("File deleted", {
+  action: {
+    label: "Undo",
+    onClick: () => console.log("Undo clicked"),
+  },
+});
+```
+
+---
+
+## 🎨 Supported Types
+
+* `default`
+* `success`
+* `error`
+* `loading`
+* `action`
 
 ---
 
 ## 🛠 Developer Friendly
 
 * Simple and predictable API
-* Fully customizable
-* Built for modern React apps
+* No extra setup required
+* Works with modern React (18+)
+* Lightweight and customizable
+
+---
+
+## 🚧 Roadmap
+
+* 🍏 Advanced glass UI polish
+* 🎞 Animation improvements
+* 🎨 Theme system
+* 📱 Mobile UX optimization
 
 ---
 

@@ -1,10 +1,10 @@
 {
   "name": "your-toast",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "type": "module",
   "description": "Modern toast notification library for React (coming soon)",
-  "main": "dist/index.js",
-  "module": "dist/index.mjs",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsup",
