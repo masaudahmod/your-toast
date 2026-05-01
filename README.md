@@ -61,9 +61,19 @@ toast.error("Something went wrong");
 
 toast.promise(fetchData(), {
   loading: "Loading...",
-  success: "Done!",
-  error: "Error occurred"
+  success: "Data loaded!",
+  error: "Something went wrong",
 });
+
+// manual update & dismiss
+const id = toast("Uploading...")
+
+setTimeout(() => {
+  toast.update(id, {
+    title: "Uploaded!",
+    type: "success"
+  })
+}, 2000)
 ```
 
 ---
