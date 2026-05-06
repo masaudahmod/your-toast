@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useToast } from "../hooks/useToast";
 import { toastStore } from "../store/toastStore";
 
@@ -115,17 +115,38 @@ const closeBtn: React.CSSProperties = {
   cursor: "pointer",
 };
 
-const style = document.createElement("style");
-style.innerHTML = `
-@keyframes yt-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) translateX(10px);
+useEffect(() => {
+  if (typeof document !== "undefined") {
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes yt-slide-in {
+        from {
+          opacity: 0;
+          transform: translateY(-10px) translateX(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+          }
+        }
+      `;
+    document.head.appendChild(style);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) translateX(0);
-  }
-}
-`;
-document.head.appendChild(style);
+}, []);
+
+// if (typeof document !== "undefined") {
+//   const style = document.createElement("style");
+//   style.innerHTML = `
+//     @keyframes yt-slide-in {
+//       from {
+//         opacity: 0;
+//         transform: translateY(-10px) translateX(10px);
+//       }
+//       to {
+//         opacity: 1;
+//         transform: translateY(0) translateX(0);
+//       }
+//     }
+//   `;
+//   document.head.appendChild(style);
+// }

@@ -78,6 +78,9 @@ var toast = Object.assign(
   }
 );
 
+// src/components/YourToastProvider.tsx
+import { useEffect as useEffect2 } from "react";
+
 // src/hooks/useToast.ts
 import { useEffect, useState } from "react";
 function useToast() {
@@ -185,20 +188,24 @@ var closeBtn = {
   color: "#fff",
   cursor: "pointer"
 };
-var style = document.createElement("style");
-style.innerHTML = `
-@keyframes yt-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) translateX(10px);
+useEffect2(() => {
+  if (typeof document !== "undefined") {
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes yt-slide-in {
+        from {
+          opacity: 0;
+          transform: translateY(-10px) translateX(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+          }
+        }
+      `;
+    document.head.appendChild(style);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) translateX(0);
-  }
-}
-`;
-document.head.appendChild(style);
+}, []);
 export {
   YourToastProvider,
   toast

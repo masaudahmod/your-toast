@@ -1,5 +1,8 @@
 # your-toast 🍞
 
+![npm](https://img.shields.io/npm/v/your-toast)
+![GitHub stars](https://img.shields.io/github/stars/masaudahmod/your-toast)
+
 Modern toast notification library for React apps.
 
 ✨ Clean & intuitive API
@@ -144,3 +147,8 @@ MIT
 ## 👨‍💻 Author
 
 Masaud Ahmod
+
+## ⭐ Support
+
+If you find this useful, consider giving a ⭐ on GitHub:
+👉 https://github.com/your-username/your-toast
