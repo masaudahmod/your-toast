@@ -79,7 +79,7 @@ var toast = Object.assign(
 );
 
 // src/components/YourToastProvider.tsx
-import { useEffect as useEffect2 } from "react";
+import { useEffect as useEffect2, useState as useState2 } from "react";
 
 // src/hooks/useToast.ts
 import { useEffect, useState } from "react";
@@ -100,6 +100,33 @@ var YourToastProvider = ({
   children
 }) => {
   const { toasts: toasts2 } = useToast();
+  const [mounted, setMounted] = useState2(false);
+  useEffect2(() => {
+    setMounted(true);
+    if (typeof document !== "undefined") {
+      const style = document.createElement("style");
+      style.innerHTML = `
+        @keyframes yt-slide-in {
+          from {
+            opacity: 0;
+            transform: translateY(-10px) translateX(10px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+          }
+        }
+      `;
+      document.head.appendChild(style);
+      return () => {
+        document.head.removeChild(style);
+      };
+    }
+  }, []);
+  if (!mounted) {
+    return /* @__PURE__ */ jsx(Fragment, { children });
+  }
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     children,
     /* @__PURE__ */ jsx("div", { style: containerStyle, children: toasts2.map((toast2) => /* @__PURE__ */ jsxs(
@@ -112,30 +139,31 @@ var YourToastProvider = ({
         children: [
           /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexDirection: "column" }, children: [
             /* @__PURE__ */ jsx("span", { style: { fontWeight: 600 }, children: toast2.title }),
-            toast2.description && /* @__PURE__ */ jsx("span", { style: { opacity: 0.7, fontSize: "13px" }, children: toast2.description })
+            toast2.description && /* @__PURE__ */ jsx(
+              "span",
+              {
+                style: {
+                  opacity: 0.7,
+                  fontSize: "13px"
+                },
+                children: toast2.description
+              }
+            )
           ] }),
+          toast2.action && /* @__PURE__ */ jsx(
+            "button",
+            {
+              onClick: toast2.action.onClick,
+              style: actionBtn,
+              children: toast2.action.label
+            }
+          ),
           /* @__PURE__ */ jsx(
             "button",
             {
               onClick: () => toastStore.remove(toast2.id),
               style: closeBtn,
               children: "\u2715"
-            }
-          ),
-          toast2.action && /* @__PURE__ */ jsx(
-            "button",
-            {
-              onClick: toast2.action.onClick,
-              style: {
-                background: "rgba(255,255,255,0.1)",
-                border: "none",
-                padding: "6px 10px",
-                borderRadius: "8px",
-                color: "#fff",
-                cursor: "pointer",
-                fontSize: "12px"
-              },
-              children: toast2.action.label
             }
           )
         ]
@@ -155,7 +183,9 @@ function getVariantStyle(type) {
     case "action":
       return { background: "#7c3aed" };
     default:
-      return { background: "#111" };
+      return {
+        background: "rgba(255,255,255,0.08)"
+      };
   }
 }
 var containerStyle = {
@@ -169,13 +199,12 @@ var containerStyle = {
 };
 var toastStyle = {
   backdropFilter: "blur(16px)",
-  background: "rgba(255, 255, 255, 0.08)",
   color: "#fff",
   padding: "14px 16px",
   borderRadius: "14px",
   display: "flex",
   justifyContent: "space-between",
-  alignItems: "flex-start",
+  alignItems: "center",
   minWidth: "260px",
   gap: "10px",
   border: "1px solid rgba(255,255,255,0.1)",
@@ -188,24 +217,15 @@ var closeBtn = {
   color: "#fff",
   cursor: "pointer"
 };
-useEffect2(() => {
-  if (typeof document !== "undefined") {
-    const style = document.createElement("style");
-    style.innerHTML = `
-      @keyframes yt-slide-in {
-        from {
-          opacity: 0;
-          transform: translateY(-10px) translateX(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) translateX(0);
-          }
-        }
-      `;
-    document.head.appendChild(style);
-  }
-}, []);
+var actionBtn = {
+  background: "rgba(255,255,255,0.1)",
+  border: "none",
+  padding: "6px 10px",
+  borderRadius: "8px",
+  color: "#fff",
+  cursor: "pointer",
+  fontSize: "12px"
+};
 export {
   YourToastProvider,
   toast
