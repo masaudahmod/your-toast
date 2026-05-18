@@ -1,6 +1,6 @@
 {
   "name": "your-toast",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Modern toast notification library for React and Next.js with glass UI, promise support, and clean API",
   "main": "dist/index.cjs",
