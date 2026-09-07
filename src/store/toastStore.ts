@@ -1,40 +1,57 @@
-import { Toast } from "../types/toast";
+import type { Toast } from "../types/toast";
 
-type Listener = (toasts: Toast[]) => void;
+type Listener = () => void;
 
 let toasts: Toast[] = [];
-let listeners: Listener[] = [];
+const listeners = new Set<Listener>();
 
-function notify() {
-  listeners.forEach((listener) => listener(toasts));
+function emit() {
+  listeners.forEach((listener) => listener());
 }
 
 export const toastStore = {
   subscribe(listener: Listener) {
-    listeners.push(listener);
+    listeners.add(listener);
+
     return () => {
-      listeners = listeners.filter((l) => l !== listener);
+      listeners.delete(listener);
     };
+  },
+
+  getSnapshot() {
+    return toasts;
+  },
+
+  getServerSnapshot() {
+    return [];
+  },
+
+  add(toast: Toast) {
+    toasts = [toast, ...toasts].slice(0, 5);
+    emit();
+  },
+
+  remove(id: string) {
+    toasts = toasts.filter((toast) => toast.id !== id);
+    emit();
+  },
+
+  update(id: string, updated: Partial<Toast>) {
+    toasts = toasts.map((toast) =>
+      toast.id === id
+        ? { ...toast, ...updated }
+        : toast
+    );
+
+    emit();
+  },
+
+  clear() {
+    toasts = [];
+    emit();
   },
 
   getToasts() {
     return toasts;
-  },
-
-  add(toast: Toast) {
-    toasts = [toast, ...toasts].slice(0, 5); // max 5 toast
-    notify();
-  },
-
-  remove(id: string) {
-    toasts = toasts.filter((t) => t.id !== id);
-    notify();
-  },
-
-  update(id: string, updated: Partial<Toast>) {
-    toasts = toasts.map((t) =>
-      t.id === id ? { ...t, ...updated } : t
-    );
-    notify();
   },
 };

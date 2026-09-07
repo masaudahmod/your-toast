@@ -18,3 +18,15 @@ export interface Toast {
   duration?: number;
   action?: ToastAction;
 }
+
+export interface ToastOptions {
+  description?: string;
+  duration?: number;
+  action?: ToastAction;
+}
+
+export interface ToastPromiseMessages<T = unknown> {
+  loading: string;
+  success: string | ((data: T) => string);
+  error: string | ((error: unknown) => string);
+}

@@ -1,16 +1,12 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { toastStore } from "../store/toastStore";
-import { Toast } from "../types/toast";
 
 export function useToast() {
-  const [toasts, setToasts] = useState<Toast[]>(
-    toastStore.getToasts()
+  const toasts = useSyncExternalStore(
+    toastStore.subscribe,
+    toastStore.getSnapshot,
+    toastStore.getServerSnapshot
   );
-
-  useEffect(() => {
-    const unsubscribe = toastStore.subscribe(setToasts);
-    return unsubscribe;
-  }, []);
 
   return { toasts };
 }
