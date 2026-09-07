@@ -1,18 +1,35 @@
 {
   "name": "your-toast",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Modern toast notification library for React and Next.js with glass UI, promise support, and clean API",
+
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
+
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "import": "./dist/provider.js",
+      "require": "./dist/provider.cjs"
+    }
+  },
+
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch"
   },
+
   "files": [
     "dist"
   ],
+
   "sideEffects": false,
   "keywords": [
     "your-toast",
@@ -31,12 +48,15 @@
     "react-alert",
     "ui-notification"
   ],
+
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
   },
+
   "author": "Masaud Ahmod",
   "license": "MIT",
+
   "devDependencies": {
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -45,6 +65,7 @@
     "tsup": "^8.5.1",
     "typescript": "^6.0.3"
   },
+
   "homepage": "https://github.com/masaudahmod/your-toast",
   "repository": {
     "type": "git",

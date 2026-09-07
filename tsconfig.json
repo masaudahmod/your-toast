@@ -4,6 +4,7 @@
     "module": "ESNext",
     "jsx": "react-jsx",
     "declaration": true,
+    "rootDir": "src",
     "outDir": "dist",
     "moduleResolution": "bundler",
     "strict": true,
